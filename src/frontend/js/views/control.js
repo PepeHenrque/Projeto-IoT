@@ -36,7 +36,7 @@
     return `<div class="equip-card ${esc(e.status)}" data-equip-card="${esc(e.id)}">
       <div class="equip-top"><span class="equip-icon" aria-hidden="true">${e.icon}</span><span class="device-info"><b>${esc(e.name)}</b>
         <small>${e.status === 'problem' && e.supported ? `Último estado conhecido: ${esc(e.on ? e.onText : e.offText)}` : 'Estado atual'}</small></span>${S.stateBadge(e)}</div>
-      ${e.waste ? '<p class="waste-line">⚠️ Ligado sem necessidade: a sala está vazia</p>' : ''}${e.cut ? '<p class="cut-line">⏻ A carga está cortada: o equipamento está sem energia</p>' : ''}${action}</div>`;
+      ${e.waste ? '<p class="waste-line">Ligado sem necessidade: a sala está vazia</p>' : ''}${e.cut ? '<p class="cut-line">Carga cortada: o equipamento está sem energia</p>' : ''}${action}</div>`;
   }
 
   const view = {

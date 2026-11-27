@@ -12,8 +12,8 @@
 // Rede com página de login no navegador (captive portal): NÃO funciona com o ESP32.
 //   -> Use o roteador do celular (2,4 GHz) ou peça à TI para liberar o MAC do ESP32
 //      (aparece no Serial Monitor ao ligar).
-const char* WIFI_SSID = "SUA_REDE_WIFI";       // Substitua pela sua rede
-const char* WIFI_PASS = "SUA_SENHA_WIFI";      // Substitua pela sua senha
+const char* WIFI_SSID = "Severina-2.4";       // Substitua pela sua rede
+const char* WIFI_PASS = "983039853";      // Substitua pela sua senha
 
 // Rede com usuário + senha NA PRÓPRIA CONEXÃO (WPA2-Enterprise / PEAP, tipo eduroam):
 // descomente a linha abaixo e preencha os dados.
@@ -54,18 +54,16 @@ bool oledOk = false;
 WiFiClient espClient;
 PubSubClient mqttClient(espClient);
 
-// --- Mapeamento de Hardware ---
-const int pinoSensor = 4;  // Entrada Digital: Sensor PIR de Presença
-// Carga (ventoinhas = ar-condicionado simulado). Hoje: LED no GPIO 18. Com o módulo relé duplo:
-//   IN1 -> GPIO 18 (ventoinha 1)   IN2 -> GPIO 19 (ventoinha 2)   VCC -> VIN (5 V)   GND -> GND
-const int pinoRele1 = 18;  // canal 1 do relé (ou o LED atual)
-const int pinoRele2 = 19;  // canal 2 do relé (segunda ventoinha). Use -1 se não houver.
-// A maioria dos módulos relé azuis de 5 V liga com sinal LOW ("ativo em LOW").
-// LED ligado direto no pino: false.  Módulo relé: normalmente true (se ficar invertido, troque).
-const bool RELE_ATIVO_EM_LOW = false;
-// LED da "luz da sala" (indicador de presença): acende quando o PIR detecta alguém, independente do app.
-// Hoje o LED está no GPIO 18 (fazendo papel de AC). Quando o relé chegar, mude o fio do LED para o GPIO 23.
-const int pinoLedPresenca = 23;  // use -1 se não houver LED de presença
+// --- Mapeamento de Hardware (Lado Direito: VIN, GND, D13, D14, D27, D26, D25) ---
+const int pinoSensor = 13;       // Entrada Digital: Sensor PIR de Presença (D13)
+// D12 pulado de propósito (pino de boot do ESP32)
+const int pinoRele1 = 14;        // Canal 1 do relé - pino IN (D14)
+const int pinoRele2 = -1;        // Canal 2 do relé (-1 porque o relé só tem 1 canal)
+// Módulo relé azul de 5 V liga com sinal LOW ("ativo em LOW").
+const bool RELE_ATIVO_EM_LOW = true;
+const int pinoLedPresenca = 27;  // LED da "luz da sala" / indicador de presença (D27)
+const int pinoOledSCL = 26;      // Display OLED - pino SCL (D26)
+const int pinoOledSDA = 25;      // Display OLED - pino SDA (D25)
 
 // --- Protótipos ---
 void acionarCarga(bool ligar);
@@ -204,6 +202,7 @@ void setup() {
     digitalWrite(pinoLedPresenca, LOW);
   }
 
+  Wire.begin(pinoOledSDA, pinoOledSCL);
   oledOk = display.begin(SSD1306_SWITCHCAPVCC, 0x3C);
   if (!oledOk) {
     Serial.println(F("ERRO: Display OLED não encontrado! Seguindo sem display."));
@@ -476,9 +475,13 @@ void desenharTela(bool acRodando) {
 // ACIONAMENTO DA CARGA (LED hoje / módulo relé duplo quando chegar)
 // As duas ventoinhas seguem o mesmo estado (o "ar-condicionado" da sala).
 // ============================================================================
-void acionarCarga(bool ligar) {
-  int nivel = (ligar != RELE_ATIVO_EM_LOW) ? HIGH : LOW;
-  digitalWrite(pinoRele1, nivel);
-  if (pinoRele2 >= 0) digitalWrite(pinoRele2, nivel);
+void acionarPinoRele(int pino, bool ligar) {
+  if (pino < 0) return;
+  pinMode(pino, OUTPUT);
+  digitalWrite(pino, (ligar != RELE_ATIVO_EM_LOW) ? HIGH : LOW);
 }
 
+void acionarCarga(bool ligar) {
+  acionarPinoRele(pinoRele1, ligar);
+  acionarPinoRele(pinoRele2, ligar);
+}

@@ -10,7 +10,9 @@
 <body>
   <main class="phone">
     <header class="topbar">
-      <div class="brand-mark">ϟ</div>
+      <div class="brand-mark" aria-hidden="true">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+      </div>
       <strong>CampusSmart</strong>
       <span class="conn" id="connPill" data-state="connecting" role="status"><i></i><span id="connText">Conectando…</span></span>
     </header>
@@ -19,10 +21,22 @@
     <div id="view" class="page" tabindex="-1"></div>
 
     <nav class="bottom-nav" aria-label="Navegação principal">
-      <a class="nav-item active" data-nav="inicio" href="#/inicio"><span aria-hidden="true">▦</span>Início</a>
-      <a class="nav-item" data-nav="controle" href="#/controle"><span aria-hidden="true">⚙</span>Controle</a>
-      <a class="nav-item" data-nav="alertas" href="#/alertas"><span class="alert-icon" aria-hidden="true">△<em id="navAlertCount" hidden>0</em></span>Alertas</a>
-      <a class="nav-item" data-nav="historico" href="#/historico"><span aria-hidden="true">◷</span>Histórico</a>
+      <a class="nav-item active" data-nav="inicio" href="#/inicio">
+        <span aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg></span>
+        Início
+      </a>
+      <a class="nav-item" data-nav="controle" href="#/controle">
+        <span aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg></span>
+        Controle
+      </a>
+      <a class="nav-item" data-nav="alertas" href="#/alertas">
+        <span class="alert-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><em id="navAlertCount" hidden>0</em></span>
+        Alertas
+      </a>
+      <a class="nav-item" data-nav="historico" href="#/historico">
+        <span aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg></span>
+        Histórico
+      </a>
     </nav>
   </main>
 
